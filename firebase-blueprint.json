@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "userSchedule": {
+      "title": "User Schedule",
+      "description": "Full school timetable customized by an authenticated user",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "User UID who owns this schedule"
+        },
+        "sessions": {
+          "type": "array",
+          "description": "The custom list of classes / sessions"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when this schedule was last updated"
+        }
+      },
+      "required": ["userId", "sessions", "updatedAt"]
+    },
+    "userProfile": {
+      "title": "User Profile",
+      "description": "Basic details for the user, used for personalization and filtering",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "User UID who owns this profile"
+        },
+        "name": {
+          "type": "string",
+          "description": "User full or display name (obligatory)"
+        },
+        "sector": {
+          "type": "string",
+          "description": "Department or school sector (optional)"
+        },
+        "info": {
+          "type": "string",
+          "description": "Basic bio or extra information (optional)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the profile was last synchronized"
+        }
+      },
+      "required": ["userId", "name", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/schedules/{userId}": {
+      "schema": "userSchedule",
+      "description": "Stores customized timetables on a per-user basis"
+    },
+    "/profiles/{userId}": {
+      "schema": "userProfile",
+      "description": "Stores names and information for personalized greetings and default teacher filtering"
+    }
+  }
+}

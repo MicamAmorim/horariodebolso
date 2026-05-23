@@ -1,0 +1,6 @@
+{
+  "name": "Horário Prático do Professor",
+  "description": "Filtro automatizado e rastreador de aulas (atual e próxima) por nome de professor a partir da tabela escolar com simulação de horário.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
